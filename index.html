@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Research: Layout and Sizing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>🔬  CSS Properties Research</h1>
+    <p>This page explores several fundamental CSS properties used to control element sizing, overflow handling, and positioning within a webpage layout.</p>
+
+    <section id="box-sizing">
+        <h2>📦 box-sizing</h2>
+        <p>The **`box-sizing`** property is used to change how the **total width and height** of an element are calculated. By default (`content-box`), the specified `width` and `height` only apply to the content area, meaning `padding` and `border` are added *outside* this size, making the element larger. With **`border-box`**, the `width` and `height` include the `padding` and `border`, making sizing much more intuitive for layout design.</p>
+        
+        <div class="example-box-sizing">
+            <h3>Content-Box vs. Border-Box</h3>
+            <div class="box content-box-example">Content-Box (Default)</div>
+            <div class="box border-box-example">Border-Box</div>
+        </div>
+        
+       
+        
+
+        </code></pre>
+    </section>
+
+    <hr>
+
+    <section id="overflow">
+        <h2>🌊 overflow</h2>
+        <p>The **`overflow`** property controls what happens when the content of an element is **too large** to fit within its defined `height` and `width`. It applies only to block-level elements with a set size. Possible values include: **`visible`** (default, content spills out), **`hidden`** (content is clipped and not visible), **`scroll`** (scrollbars are always shown), and **`auto`** (scrollbars only appear when needed).</p>
+        
+        <div class="example-overflow-container">
+            <h3>Overflow: Visible (Default)</h3>
+            <div class="overflow-box visible-example">
+                This is a fixed-size box. With `visible` (default), the content simply spills outside the box boundaries, overlapping anything below it.
+            </div>
+            
+            <h3>Overflow: Hidden</h3>
+            <div class="overflow-box hidden-example">
+                With `hidden`, the content is clipped to the box boundaries. The extra text is simply not displayed.
+            </div>
+            
+            <h3>Overflow: Scroll</h3>
+            <div class="overflow-box scroll-example">
+                With `scroll`, both horizontal and vertical scrollbars are **always** added to the box, even if the content fits, which can lead to empty scrollbars.
+            </div>
+            
+            <h3>Overflow: Auto</h3>
+            <div class="overflow-box auto-example">
+                The `auto` value is the most commonly used, as it adds scrollbars **only when necessary** to view the content.
+            </div>
+        </div>
+        
+        
+        </code></pre>
+    </section>
+
+    <hr>
+
+    <section id="text-overflow">
+        <h2>... text-overflow</h2>
+        <p>The **`text-overflow`** property solves the problem of how to signal to the user that text has been clipped. It defines how clipped content (which occurs when using `overflow: hidden;`) should be indicated. The property only works when the text is prevented from wrapping by using **`white-space: nowrap;`** and is clipped by **`overflow: hidden;`**. Common values are **`clip`** (default, simply cuts the text) and **`ellipsis`** (displays three dots, **“...”**, to indicate clipping).</p>
+        
+        <div class="example-text-overflow-container">
+            <h3>Text-Overflow: </h3>
+            <div class="text-overflow-box">This is a very long line of text that should overflow its container, but with `text-overflow: ellipsis;` it will show dots instead of clipping abruptly.</div>
+        </div>
+        
+      
+
+      </code></pre>
+    </section>
+
+    <hr>
+
+    <section id="position">
+        <h2>📍 position</h2>
+        <p>The **`position`** property defines how an element is positioned on the page, fundamentally changing its layout behavior. It works in conjunction with the **`top`, `right`, `bottom`, and `left`** offset properties. The main types are:</p>
+        
+        <ul>
+            <li>**`static`**: The default value. The element is positioned according to the normal flow of the document. Offset properties (`top`/`left`) have **no effect**.</li>
+            <li>**`relative`**: The element is positioned relative to its normal position. Offset properties shift the element **away from its original spot**, but the space it originally occupied remains reserved.</li>
+            <li>**`absolute`**: The element is removed from the normal document flow and positioned relative to its **nearest positioned ancestor** (any ancestor with a position other than `static`). If no positioned ancestor exists, it positions relative to the `<body>`.</li>
+            <li>**`fixed`**: The element is removed from the normal flow and positioned relative to the **viewport** (the browser window). It remains in place even when the page is scrolled.</li>
+            <li>**`sticky`**: A mix of `relative` and `fixed`. The element behaves as `relative` until the viewport scrolls past a specified offset threshold (e.g., `top: 0`), at which point it becomes `fixed` until its parent container leaves the viewport.</li>
+        </ul>
+
+        <h3>Example</h3>
+        <div class="example-position-container">
+            <div class="position-box static-example">Static (Default)</div>
+            <div class="position-box relative-example">Relative</div>
+            <div class="position-box absolute-example-wrapper">
+                <div class="position-box absolute-example">Absolute</div>
+            </div>
+            <div class="position-box fixed-example">Fixed</div>
+            <div class="position-box sticky-example">Sticky (Scroll to see)</div>
+            <p class="scroll-filler">Scroll down...</p>
+            <p class="scroll-filler">Scroll down...</p>
+            <p class="scroll-filler">Scroll down...</p>
+        </div>
+        
+        
+
+
+
+}
+        </code></pre>
+    </section>
+    
+    <hr>
+
+    <section id="z-index">
+        <h2>🗂️ z-index</h2>
+        <p>The **`z-index`** property controls the vertical stacking order of positioned elements along the **Z-axis** (the axis pointing out of the screen). Elements with a higher `z-index` value will be positioned **in front of** (on top of) elements with a lower value. By default, elements are stacked according to their order in the HTML, but `z-index` overrides this. It **only works** on elements that have a `position` value other than the default **`static`** (i.e., `relative`, `absolute`, `fixed`, or `sticky`).</p>
+        
+        <h3>Stacking Demonstration</h3>
+        <div class="example-z-index-container">
+            <div class="z-box box-1">Box 1 (z-index: 10)</div>
+            <div class="z-box box-2">Box 2 (z-index: 20)</div>
+            <div class="z-box box-3">Box 3 (z-index: 30)</div>
+        </div>
+        
+      
+    </section>
+
+</body>
+</html>
